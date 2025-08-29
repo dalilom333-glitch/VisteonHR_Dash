@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visteon Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Body and Page Container */
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #003366; /* Visteon's official dark blue */
+            color: #333;
+        }
+
+        /* Login Box Styling */
+        .login-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); /* A more pronounced shadow */
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-sizing: border-box;
+            transition: transform 0.3s ease;
+        }
+
+        /* Logo and Header */
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 150px;
+            height: auto;
+        }
+
+        /* Form and Input Fields */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .input-field {
+            position: relative;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+        }
+
+        .input-field input:focus {
+            outline: none;
+            border-color: #007BFF; /* A brighter blue on focus */
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+        }
+
+        .input-field .fas {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        #togglePassword:hover {
+            color: #007BFF;
+        }
+
+        /* Forgot Password Link */
+        .forgot-password {
+            text-align: right;
+            margin-top: -10px;
+        }
+        
+        .forgot-password a {
+            font-size: 0.85rem;
+            color: #007BFF;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+
+        /* Login Button */
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #003366;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .login-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Info Links Section */
+        .info-links {
+            margin-top: 30px;
+            text-align: left;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .info-links p {
+            font-size: 0.8rem;
+            color: #777;
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-links i {
+            color: #003366;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <img alt="Visteon Logo" class="logo-icon" src="Visteon_logo_(2016).png">
+            </div>
+            <form id="loginForm" action="access.php" method="post">
+                <div class="input-group">
+                    <label for="badgeNumber">Badge Number</label>
+                    <div class="input-field">
+                        <input type="text" id="badge_n" name="bdgn" placeholder="Badge VXXXXXXX">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-field">
+                        <input type="password" id="password" name="password" placeholder="••••••••">
+                        <i class="fas fa-eye-slash" id="togglePassword"></i>
+                    </div>
+                </div>
+                <div class="forgot-password">
+                    <a href="#">Forgot your password? Contact the IT Team</a>
+                </div>
+                <button type="submit" class="login-button">Log In</button>
+            </form>
+            <div class="info-links">
+                <p><i class="fas fa-lock"></i><span> For technical assistance, please contact IT support.</span></p>
+                <p><i class="fas fa-info-circle"></i><span> For any account-related issues, please reach out to HR.</span></p>
+                <p><i class="fas fa-question-circle"></i><span> For any other questions, refer to our FAQ page.</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+</body>
+</html>

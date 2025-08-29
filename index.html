@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visteon HR Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif; /* Modern font */
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5; /* Light background for the content area */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Full-page container to hold all sections */
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #fff; /* Ensure text is readable on dark background */
+        }
+        .header {
+            width: 100%;
+            height: 20vh; /* Takes up 60% of the viewport height */
+            background-image: url(image001.png); /* Updated placeholder banner image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Pushes content to top and bottom */
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-content {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: flex-end; /* Align items to the right */
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        
+        .header .logo {
+            display: none; /* Hide the logo in the header as it's now in the card */
+        }
+        
+        .about-btn {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+            padding: 10px 25px; /* More padding */
+            border-radius: 25px; /* Pill-shaped button */
+            text-decoration: none;
+            font-weight: 500; /* Medium weight */
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px; /* Subtle spacing */
+        }
+
+        .about-btn:hover {
+            background-color: #ffffff;
+            color: #003366;
+            transform: translateY(-2px); /* Slight lift on hover */
+            box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+        }
+
+        /* Main Content Section */
+        .main-content-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            box-sizing: border-box;
+        }
+        
+        /* Main Content Card */
+        .main-content-card {
+            text-align: center;
+            padding: 50px; /* More internal padding */
+            background-color: rgba(255, 255, 255, 0.98); /* Slightly opaque white for depth */
+            border-radius: 12px; /* Smoother corners */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); /* More prominent shadow */
+            max-width: 750px; /* Wider card */
+            width: 100%;
+            position: relative;
+            z-index: 5;
+            animation: fadeIn 1s ease-out; /* Fade-in animation */
+            
+            /* Align content as a column */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-content-card .logo {
+            margin-bottom: 30px; /* Add space below the logo */
+        }
+
+        .main-content-card .logo img {
+            width: 160px; /* Slightly larger logo */
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); /* Soft shadow for logo */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Heading and Paragraph */
+        h1 {
+            font-size: 2.8rem; /* Larger, more impactful heading */
+            color: #003366;
+            margin-bottom: 15px;
+            font-weight: 700; /* Bold heading */
+            line-height: 1.2;
+        }
+        
+        h1 span {
+            color:rgba(255, 159, 64, 1); /* Visteon secondary blue */
+            display: inline-block; /* For potential future animation or styling */
+        }
+
+        p {
+            font-size: 1.1rem; /* Slightly larger body text */
+            color: #666;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 40px auto; /* More space below paragraph */
+        }
+
+        /* Buttons Section */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px; /* More space between buttons */
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px; /* Larger buttons */
+            border: none;
+            border-radius: 6px; /* Slightly rounded */
+            font-size: 1.05rem;
+            font-weight: 600; /* Semi-bold */
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smooth transitions */
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background-color: #003366;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 51, 102, 0.3); /* Soft shadow for primary button */
+        }
+        
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px); /* More pronounced lift */
+            box-shadow: 0 6px 20px rgba(0, 51, 102, 0.4); /* Enhanced shadow on hover */
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #003366;
+            border: 2px solid #003366; /* Thicker border */
+        }
+
+        .btn-secondary:hover {
+            background-color: #003366;
+            color: #fff;
+            transform: translateY(-3px); /* Lift effect */
+            box-shadow: 4px 15px rgba(0, 51, 102, 0.2);
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 900px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content-card {
+                padding: 40px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+            .header {
+                padding: 20px;
+            }
+            .main-content-card .logo img {
+                width: 140px;
+            }
+            .about-btn {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-content-card {
+                padding: 30px 20px;
+                border-radius: 10px;
+            }
+            h1 {
+                font-size: 1.6rem;
+                margin-bottom: 10px;
+            }
+            p {
+                font-size: 0.9rem;
+                margin-bottom: 30px;
+            }
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .btn {
+                width: 100%;
+                max-width: 250px; /* Constrain button width on small screens */
+                margin: 0 auto;
+                font-size: 0.95rem;
+            }
+            .main-content-card .logo img {
+                width: 120px;
+            }
+            .header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <!-- The logo is now an empty container in the header -->
+                </div>
+                <a href="https://www.visteon.com/company/about-visteon/default.aspx" target="_blank" rel="noopener noreferrer">
+                    <button class="about-btn">About Us</button>
+                </a>
+            </div>
+        </header>
+
+        <section class="main-content-section">
+            <div class="main-content-card">
+                <!-- Visteon logo is now inside the main-content-card -->
+                <div class="logo">
+                    <img src="Visteon_logo_(2016).png" alt="Visteon Logo" />
+                </div>
+                <h1>A Centralized Solution for <span>HR Analytics</span></h1>
+                <p>Monitor key performance indicators, track hiring processes, and make informed decisions with a single, unified dashboard.</p>
+                <div class="buttons">
+                    <a href="login.html">
+                        <button class="btn btn-primary">Log in</button>
+                    </a>
+                    <button class="btn btn-secondary">How it works</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

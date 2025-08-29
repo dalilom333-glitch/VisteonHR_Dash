@@ -1,0 +1,200 @@
+        .grad {
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: transic 3s ease-in-out forwards;
+            position: relative; 
+        }
+        @keyframes transic {
+            from {
+                background-image: url('element2.png');
+            }
+            to {
+                background-image: url('Element.png');
+            }
+        }
+.text-xl .anime-words,
+        .text-xl .anime-chars {
+            overflow: hidden;
+            display: inline-block;
+            white-space: nowrap;
+            
+        }
+ #text-split .text-xl {
+  font-size: 1.5rem;
+  color: currentColor;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: black;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ff9900;
+    }
+
+    .about-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #333;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .about-btn:hover {
+      background: #444;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #ff6600;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      max-width: 600px;
+      color: #333333;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #ff6600;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #e65c00;
+    }
+
+    .btn-secondary {
+      background: #333;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #444;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+        /* Keyframes for a more pronounced animation */
+        @keyframes rotate-and-scale {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(5deg) scale(1.05);
+            }
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+        }
+        
+        .gradient-border-container {
+            /* This is the container for the gradient effect */
+            width: 300px;
+            height: 150px;
+            position: relative;
+            z-index: 1;
+            border-radius: 150px 150px 0 0;
+            overflow: hidden;
+            padding: 5px; /* Controls the stroke thickness */
+            
+            /* Apply the animation to the container */
+            animation: rotate-and-scale 3s ease-in-out infinite;
+        }
+        
+        .gradient-border-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, #ff8c00, #ffc87c);
+            z-index: -1;
+            border-radius: 150px 150px 0 0;
+        }
+
+        .gradient-border-shape {
+            /* This is the inner shape that hides the gradient to create the stroke effect */
+            width: 100%;
+            height: 100%;
+            background-color: #000; /* Black background */
+            border-radius: 150px 150px 0 0;
+
+        }
+        #text-split .text-xl {
+  font-size: 1.5rem;
+  color: currentColor;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+    }
